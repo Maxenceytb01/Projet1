@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Interactive - Apprendre GitHub</title>
+  <link rel="stylesheet" href="interactive.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Mode interactif</h1>
+      <p>Suivi de progression local et exercices interactifs.</p>
+      <a class="button" href="index.html">Retour</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Checklist de progression</h2>
+      <div id="checklist">
+        <label><input type="checkbox" data-key="bases"> Lire le module Bases</label>
+        <label><input type="checkbox" data-key="methode"> Suivre la méthode recommandée</label>
+        <label><input type="checkbox" data-key="pratique"> Exécuter les commandes de Pratique</label>
+        <label><input type="checkbox" data-key="project"> Réaliser le Projet fil rouge</label>
+        <label><input type="checkbox" data-key="quiz"> Faire le Quiz interactif</label>
+      </div>
+      <div style="margin-top:1rem">
+        <label>Progression : <span id="percent">0%</span></label>
+        <div style="background:#0b1220;border-radius:8px;height:12px;margin-top:6px;overflow:hidden;">
+          <div id="progressBar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#0ea5e9);"></div>
+        </div>
+      </div>
+      <div style="margin-top:1rem">
+        <h3>Badges</h3>
+        <div id="badgesArea" style="display:flex;gap:0.5rem;flex-wrap:wrap"></div>
+      </div>
+      <div style="margin-top:1rem; display:flex; gap:0.5rem;">
+        <button id="clearBtn">Réinitialiser</button>
+        <button id="exportBtn">Exporter (JSON)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Exercices rapides</h2>
+      <p>Ouvre le quiz interactif ou teste un mini-exercice local.</p>
+      <div style="display:flex; gap:0.5rem; margin-top:0.75rem;">
+        <a class="button" href="docs/quiz.html" target="_blank">Ouvrir le Quiz</a>
+        <button id="miniChallengeBtn">Mini-challenge</button>
+      </div>
+      <div id="miniResult" style="margin-top:0.75rem; font-weight:600"></div>
+    </section>
+  </main>
+
+  <script src="interactive.js"></script>
+</body>
+</html>

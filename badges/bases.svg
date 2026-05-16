@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="20">
+  <rect rx="3" width="160" height="20" fill="#555"/>
+  <rect rx="3" x="70" width="90" height="20" fill="#4c1"/>
+  <g fill="#fff" font-family="Verdana,Geneva,DejaVu Sans, sans-serif" font-size="11">
+    <text x="10" y="14">Bases</text>
+    <text x="85" y="14">Complété</text>
+  </g>
+</svg>

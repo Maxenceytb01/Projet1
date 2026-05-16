@@ -53,6 +53,9 @@ Le site GitHub Pages est disponible à partir du dossier `docs/`.
 - `docs/claude-code.md` : formation Claude Code.
 - `docs/exercice.md` : exercice pratique.
 - `docs/quiz.html` : quiz interactif.
+ - `interactive.html` : page interactive locale (checklist, mini-exercices)
+ - `badges/` : SVG badges locaux
+ - `exercises/` : exercices locaux (ex: `exercises/bugfix-sample`)
 
 Pour activer GitHub Pages :
 
