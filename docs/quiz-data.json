@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Quelle commande initialise un dépôt Git ?",
+    "options": ["git init", "git clone", "git push"],
+    "answer": "git init"
+  },
+  {
+    "question": "Quelle commande envoie les commits vers GitHub ?",
+    "options": ["git status", "git push", "git branch"],
+    "answer": "git push"
+  },
+  {
+    "question": "Comment récupérer un dépôt GitHub existant ?",
+    "options": ["git clone", "git init", "git commit"],
+    "answer": "git clone"
+  },
+  {
+    "question": "Quelle commande prépare les fichiers pour un commit ?",
+    "options": ["git add .", "git commit -m \"msg\"", "git pull"],
+    "answer": "git add ."
+  }
+]

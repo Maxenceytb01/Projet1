@@ -1,0 +1,44 @@
+name: Validate GitHub Learning Site
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate quiz JSON
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path('docs/quiz-data.json')
+          if not path.exists():
+              raise SystemExit('docs/quiz-data.json is missing')
+
+          data = json.loads(path.read_text(encoding='utf-8'))
+          if not isinstance(data, list) or not data:
+              raise SystemExit('quiz data must be a non-empty list')
+
+          for i, q in enumerate(data, start=1):
+              if not all(k in q for k in ('question', 'options', 'answer')):
+                  raise SystemExit(f'Question {i} is missing required keys')
+              if q['answer'] not in q['options']:
+                  raise SystemExit(f'Question {i} answer must be one of its options')
+
+          print('Quiz data valid')
+          PY
+      - name: Validate docs pages exist
+        run: |
+          files=(docs/index.md docs/bases.md docs/methode.md docs/pratique.md docs/exercice.md docs/quiz.html docs/project.md)
+          missing=0
+          for f in "${files[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "Missing $f"
+              missing=1
+            fi
+          done
+          [ "$missing" -eq 0 ]
